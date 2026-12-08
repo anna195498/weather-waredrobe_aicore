@@ -1,0 +1,8 @@
+{
+  "name": "weather-wardrobe",
+  "version": "1.0.0",
+  "description": "Гардероб, который собирает 3 образа по погоде",
+  "type": "module",
+  "scripts": { "start": "npx serve .", "test": "node tests/outfit.test.js" },
+  "license": "MIT"
+}

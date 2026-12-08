@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Weather &amp; Wardrobe</title>
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<main class="app">
+
+<section class="scr" id="s0">
+  <div class="bar" style="margin-top:56px"></div>
+  <h1 class="big">Weather<br>&amp; Wardrobe</h1>
+  <p class="lead">Три готовых образа на сегодня из ваших вещей и прогноза погоды.</p>
+  <div class="card"><b>1 минута</b> до первого образа</div>
+  <div class="card"><b>0</b> регистраций и обязательных фото</div>
+  <div class="foot">
+    <button class="btn" id="start" type="button">Начать</button>
+    <button class="btn lnk" id="toLooks" type="button">У меня уже есть вещи</button>
+  </div>
+</section>
+
+<section class="scr" id="s1" hidden>
+  <div class="row"><button class="btn sec" style="flex:none;min-height:40px" data-go="0" type="button">Назад</button><span class="mut" id="cnt" style="margin-left:auto" aria-live="polite"></span></div>
+  <h1>Соберите гардероб</h1>
+  <div class="tabs" id="cats" role="group" aria-label="Категория"></div>
+  <div class="tabs" id="cols" role="group" aria-label="Цвет"></div>
+  <div class="row"><button class="btn" id="add" type="button">Добавить</button>
+    <label class="up">Загрузить фото<input type="file" accept="image/*" id="photo"></label></div>
+  <div class="err" id="err1" role="alert"></div>
+  <div id="list" aria-label="Ваши вещи"></div>
+  <div class="card" id="limitBox" hidden><div>Бесплатный лимит исчерпан.</div><button class="btn" id="watch" type="button" style="margin-top:8px">Посмотреть рекламу, +5 слотов</button></div>
+  <div class="foot"><button class="btn" id="done" type="button">Собрать образы</button></div>
+</section>
+
+<section class="scr" id="s2" hidden>
+  <div class="mut" id="date"></div>
+  <h1>Образы на сегодня</h1>
+  <div class="wx"><div class="row" style="justify-content:space-between"><b id="wt"></b><span id="wc" style="font-size:13px"></span></div><div id="wd" style="font-size:13px;margin-top:4px"></div></div>
+  <div id="parts" class="mut"></div>
+  <div id="looks" style="display:flex;flex-direction:column;gap:10px"></div>
+  <div class="err" id="miss"></div>
+  <div class="row"><button class="btn sec" data-go="3" type="button" style="font-size:13px">Погода и город</button><button class="btn sec" data-go="4" type="button" style="font-size:13px">По умолчанию</button></div>
+  <div class="row"><button class="btn sec" data-go="1" type="button" style="font-size:13px">Гардероб</button><button class="btn sec" data-go="5" type="button" style="font-size:13px">Отзыв</button><button class="btn sec" data-go="6" type="button" style="font-size:13px">Аналитика</button></div>
+</section>
+
+<section class="scr" id="s3" hidden>
+  <div class="row"><button class="btn sec" style="flex:none;min-height:40px" data-go="2" type="button">Назад</button></div>
+  <h1>Погода и город</h1>
+  <div class="card"><label for="city" class="mut">Город</label><select id="city" class="sel"></select></div>
+  <div class="card row"><span style="flex:1">Определять город автоматически</span><button type="button" role="switch" class="sw2" id="swAuto" aria-label="Автоопределение города"></button></div>
+  <div class="card row"><span style="flex:1">Задать погоду вручную</span><button type="button" role="switch" class="sw2" id="swMan" aria-label="Погода вручную"></button></div>
+  <div id="manual" hidden style="display:flex;flex-direction:column;gap:10px">
+    <div class="card"><label for="tv" class="mut">Температура, °C (от −40 до 45)</label><input class="num" id="tv" type="number" inputmode="decimal" value="7"></div>
+    <div class="card"><div class="mut">Осадки</div><div class="tabs" id="prec"></div></div>
+    <div class="card"><div class="mut">Ветер</div><div class="tabs" id="wind"></div></div>
+  </div>
+  <div class="err" id="err3" role="alert"></div>
+  <div class="foot"><button class="btn" id="saveW" type="button">Применить</button></div>
+</section>
+
+<section class="scr" id="s4" hidden>
+  <div class="row"><button class="btn sec" style="flex:none;min-height:40px" data-go="2" type="button">Назад</button></div>
+  <h1>По умолчанию</h1>
+  <div class="card"><label for="dcity" class="mut">Город по умолчанию</label><select id="dcity" class="sel"></select></div>
+  <div class="card row"><span style="flex:1">Показывать «ощущается как»</span><button type="button" role="switch" class="sw2" id="dFeels" aria-label="Ощущаемая температура"></button></div>
+  <div class="card"><div class="mut">Как вы переносите холод</div><div class="tabs" id="dSens"></div></div>
+  <div class="foot"><button class="btn" id="saveD" type="button">Сохранить</button><button class="btn lnk" id="resetD" type="button">Сбросить все данные</button></div>
+</section>
+
+<section class="scr" id="s5" hidden>
+  <div class="row"><button class="btn sec" style="flex:none;min-height:40px" data-go="2" type="button">К образам</button></div>
+  <div id="fb" style="display:flex;flex-direction:column;gap:12px;flex:1"></div>
+</section>
+
+<section class="scr" id="s6" hidden>
+  <div class="row"><button class="btn sec" style="flex:none;min-height:40px" data-go="2" type="button">Назад</button></div>
+  <h1>Аналитика</h1>
+  <p class="mut">Воронка хранится в браузере. В продакшене её заменит Firebase или AppsFlyer.</p>
+  <div id="funnel" style="display:flex;flex-direction:column;gap:8px"></div>
+  <div class="card" id="ret"></div>
+</section>
+</main>
+
+<div class="ov" id="ad" hidden role="dialog" aria-modal="true" aria-label="Реклама">
+  <div class="card"><h2>Демо-реклама (имитация награды)</h2><p class="lead" id="adT">5</p><button class="btn" id="adClose" type="button" disabled>Получить +5 слотов</button></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
