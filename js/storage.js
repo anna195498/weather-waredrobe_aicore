@@ -1,7 +1,7 @@
 // Хранение данных в localStorage. Любая ошибка браузера не должна ронять приложение.
 const KEY = 'ww.v1';
 const DEFAULTS = {
-  items: [], limit: 30, events: [], visits: [],
+  items: [], favorites: [], limit: 30, events: [], visits: [],
   settings: { city: 'Алматы', auto: true, feels: true, sens: 1 },
 };
 export function load() {

@@ -5,14 +5,24 @@ import { track, visit, funnel, retention } from './analytics.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
+const icon = (name) => {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+  svg.setAttribute('class', 'icon'); svg.setAttribute('aria-hidden', 'true');
+  use.setAttribute('href', `#i-${name}`); svg.appendChild(use); return svg;
+};
 const PREC = ['Нет', 'Дождь', 'Снег'], WIND = ['Слабый', 'Средний', 'Сильный'], WIND_KMH = [5, 20, 40];
 let S = load(), cat = 0, col = 0;
 let manual = { on: false, t: 7, pr: 1, wi: 0 };
-const persist = () => { if (!save(S)) $('err1').textContent = 'Не удалось сохранить данные в браузере.'; };
+const persist = () => {
+  const ok = save(S);
+  if (!ok) $('err1').textContent = 'Не удалось сохранить данные в браузере.';
+  return ok;
+};
 
 /* ---------- навигация ---------- */
 function go(n) {
-  for (let i = 0; i < 7; i++) $('s' + i).hidden = i !== n;
+  for (let i = 0; i < 8; i++) $('s' + i).hidden = i !== n;
   window.scrollTo(0, 0);
   if (n === 1) drawItems();
   if (n === 2) showLooks();
@@ -20,6 +30,7 @@ function go(n) {
   if (n === 4) initDefaults();
   if (n === 5) { fb.step = 0; fbRender(); }
   if (n === 6) showStats();
+  if (n === 7) showFavorites();
 }
 document.querySelectorAll('[data-go]').forEach((b) => (b.onclick = () => go(+b.dataset.go)));
 
@@ -27,7 +38,13 @@ document.querySelectorAll('[data-go]').forEach((b) => (b.onclick = () => go(+b.d
 function sw(id, get, set) { const b = $(id); b.setAttribute('aria-checked', get()); b.onclick = () => { set(!get()); b.setAttribute('aria-checked', get()); }; }
 function seg(id, opts, get, set) {
   const c = $(id); c.innerHTML = '';
-  opts.forEach((t, i) => { const b = el('button', 'tab', t); b.type = 'button'; b.setAttribute('aria-pressed', get() === i); b.onclick = () => { set(i); seg(id, opts, get, set); }; c.appendChild(b); });
+  const categoryIcons = ['shirt', 'hoodie', 'pants', 'coat', 'shoe'];
+  opts.forEach((t, i) => {
+    const b = el('button', 'tab'); b.type = 'button';
+    if (id === 'cats') b.appendChild(icon(categoryIcons[i]));
+    b.appendChild(el('span', '', t)); b.setAttribute('aria-pressed', get() === i);
+    b.onclick = () => { set(i); seg(id, opts, get, set); }; c.appendChild(b);
+  });
 }
 function fillCities(id, v) { const s = $(id); if (!s.options.length) CITIES.forEach((c) => s.appendChild(el('option', '', c.n))); s.value = v; }
 
@@ -44,11 +61,11 @@ function drawItems() {
     const d = el('div', 'item'), q = el('div', 'sq');
     if (it.photo) q.style.backgroundImage = `url(${it.photo})`; else q.style.background = COLORS[it.col][1];
     const n = el('div', 'nm', CATS[it.cat].n + (it.photo ? ' (фото)' : ' · ' + COLORS[it.col][0]));
-    const t = el('button', 'tag', `${it.tag.tmin}…${it.tag.tmax}°`); t.type = 'button'; t.title = 'Изменить температуру';
+    const t = el('button', 'tag'); t.type = 'button'; t.title = 'Изменить температуру'; t.append(icon('sun'), el('span', '', `${it.tag.tmin}…${it.tag.tmax}°`));
     t.onclick = () => { it.tag = nextTag(it.tag); persist(); drawItems(); };
-    const r = el('button', 'tag', '☂'); r.type = 'button'; r.setAttribute('aria-pressed', it.tag.rain); r.setAttribute('aria-label', 'Защита от дождя');
+    const r = el('button', 'tag'); r.type = 'button'; r.appendChild(icon('rain')); r.setAttribute('aria-pressed', it.tag.rain); r.setAttribute('aria-label', 'Защита от дождя');
     r.onclick = () => { it.tag.rain = !it.tag.rain; persist(); drawItems(); };
-    const x = el('button', 'x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Удалить');
+    const x = el('button', 'x'); x.type = 'button'; x.appendChild(icon('trash')); x.setAttribute('aria-label', 'Удалить');
     x.onclick = () => { S.items.splice(i, 1); persist(); drawItems(); };
     [q, n, t, r, x].forEach((c) => d.appendChild(c)); L.appendChild(d);
   });
@@ -96,12 +113,56 @@ async function showLooks() {
   $('date').textContent = new Date().toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'long' });
   const { looks, missing } = generate(S.items, { T, rain });
   looks.forEach((l, i) => {
-    const c = el('div', 'card'); c.appendChild(el('h2', '', 'Образ ' + (i + 1)));
+    const c = el('div', 'card look-card'), key = l.items.map((x) => x.id).join('|');
+    const saved = S.favorites.some((favorite) => favorite.key === key);
+    const favorite = el('button', 'favorite'); favorite.type = 'button'; favorite.setAttribute('aria-pressed', saved);
+    favorite.append(icon(saved ? 'bookmark-check' : 'bookmark'), el('span', '', saved ? 'В избранном' : 'Сохранить'));
+    favorite.onclick = () => {
+      const index = S.favorites.findIndex((entry) => entry.key === key);
+      const removed = index >= 0 ? S.favorites.splice(index, 1)[0] : null;
+      if (index < 0) S.favorites.push({
+        key,
+        date: new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }),
+        weather: `${W.city}, ${T > 0 ? '+' : ''}${T}°`,
+        items: l.items.map((x) => CATS[x.cat].n + (x.photo ? '' : ` · ${COLORS[x.col][0]}`)),
+        note: l.note,
+      });
+      if (!persist()) {
+        if (removed) S.favorites.splice(index, 0, removed);
+        else S.favorites.pop();
+        $('favoriteErr').textContent = 'Не удалось сохранить изменения. Проверьте свободное место в браузере.';
+        return;
+      }
+      $('favoriteErr').textContent = '';
+      const isSaved = index < 0;
+      favorite.setAttribute('aria-pressed', isSaved);
+      favorite.replaceChildren(icon(isSaved ? 'bookmark-check' : 'bookmark'), el('span', '', isSaved ? 'В избранном' : 'Сохранить'));
+    };
+    c.appendChild(favorite);
+    c.appendChild(el('h2', '', 'Образ ' + (i + 1)));
     c.appendChild(el('div', 'mut', l.items.map((x) => CATS[x.cat].n.toLowerCase() + (x.photo ? '' : ', ' + COLORS[x.col][0])).join(' · ')));
-    c.appendChild(el('span', 'pill', l.note)); $('looks').appendChild(c);
+    const pill = el('span', 'pill'); pill.append(icon('check'), el('span', '', l.note)); c.appendChild(pill); $('looks').appendChild(c);
   });
   $('miss').textContent = !S.items.length ? 'Гардероб пуст: добавьте вещи.' : missing.length ? 'Не хватает: ' + missing.join(', ').toLowerCase() : '';
   track(S, 'looks_generated'); persist();
+}
+function showFavorites() {
+  const list = $('favorites'); list.innerHTML = '';
+  $('favoriteErr').textContent = '';
+  $('emptyFavorites').hidden = S.favorites.length > 0;
+  S.favorites.forEach((favorite, index) => {
+    const card = el('div', 'card look-card');
+    const remove = el('button', 'favorite'); remove.type = 'button'; remove.append(icon('trash'), el('span', '', 'Убрать'));
+    remove.setAttribute('aria-label', `Убрать образ ${index + 1} из избранного`);
+    remove.onclick = () => {
+      const removed = S.favorites.splice(index, 1)[0];
+      if (!persist()) { S.favorites.splice(index, 0, removed); $('favoriteErr').textContent = 'Не удалось сохранить изменения. Проверьте свободное место в браузере.'; return; }
+      showFavorites();
+    };
+    card.append(remove, el('h2', '', `Образ · ${favorite.date}`), el('div', 'mut', favorite.items.join(' · ')));
+    const weather = el('span', 'pill'); weather.append(icon('cloud'), el('span', '', favorite.weather)); card.append(weather);
+    card.append(el('div', 'mut', favorite.note)); list.appendChild(card);
+  });
 }
 
 /* ---------- погода и настройки ---------- */

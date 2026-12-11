@@ -8,42 +8,69 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M20 16.2A4.8 4.8 0 0 0 18.2 7a6.5 6.5 0 0 0-12.4 1.8A4.3 4.3 0 0 0 6 17h13"/></symbol>
+  <symbol id="i-rain" viewBox="0 0 24 24"><path d="M20 14.2A4.8 4.8 0 0 0 18.2 5a6.5 6.5 0 0 0-12.4 1.8A4.3 4.3 0 0 0 6 15h13M8 18l-1 2m6-2-1 2m6-2-1 2"/></symbol>
+  <symbol id="i-shirt" viewBox="0 0 24 24"><path d="m8 4-5 3 2 4 3-1v10h8V10l3 1 2-4-5-3a4 4 0 0 1-8 0Z"/></symbol>
+  <symbol id="i-hoodie" viewBox="0 0 24 24"><path d="m8 5-5 3 2 4 3-1v9h8v-9l3 1 2-4-5-3M9 5a3 3 0 0 0 6 0m-6 7h6m-3 0v8"/></symbol>
+  <symbol id="i-pants" viewBox="0 0 24 24"><path d="M6 3h12l-1 18h-4l-1-8-1 8H7L6 3Zm1 5h10M12 3v5"/></symbol>
+  <symbol id="i-coat" viewBox="0 0 24 24"><path d="m8 3-5 4 2 5 3-1v10h8V11l3 1 2-5-5-4a4 4 0 0 1-8 0Zm4 1v17m-3-7h2m3 0h2"/></symbol>
+  <symbol id="i-shoe" viewBox="0 0 24 24"><path d="M3 16c3 0 5-2 6-6l3 2c2 2 4 3 8 3a2 2 0 0 1 1 4H5a2 2 0 0 1-2-3Zm6-6 2 3m2-1 2 2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3Zm7 12 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15ZM5 2l.8 2.2L8 5l-2.2.8L5 8l-.8-2.2L2 5l2.2-.8L5 2Z"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4V4Z"/></symbol>
+  <symbol id="i-bookmark-check" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4V4Zm3 6 2 2 4-4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6M9 12h12"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 8.6c0 5.4-8.8 11-8.8 11s-8.8-5.6-8.8-11A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.8 2.6Z"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.7Z"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.5 9 9 0 0 1-4-.9L3 21l1.8-4.2A8 8 0 0 1 3 11.5 8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5Z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10m8 10V4m8 16v-7M2 20h20"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+</svg>
 <main class="app">
 
 <section class="scr" id="s0">
-  <div class="bar" style="margin-top:56px"></div>
+  <div class="bar"></div>
+  <div class="pill"><svg class="icon"><use href="#i-sun"></use></svg> Погода × гардероб</div>
   <h1 class="big">Weather<br>&amp; Wardrobe</h1>
   <p class="lead">Три готовых образа на сегодня из ваших вещей и прогноза погоды.</p>
-  <div class="card"><b>1 минута</b> до первого образа</div>
-  <div class="card"><b>0</b> регистраций и обязательных фото</div>
+  <div class="row">
+    <div class="card"><b>1 минута</b><div class="mut">до первого образа</div></div>
+    <div class="card"><b>0</b><div class="mut">регистраций и обязательных фото</div></div>
+  </div>
   <div class="foot">
-    <button class="btn" id="start" type="button">Начать</button>
+    <button class="btn" id="start" type="button"><svg class="icon"><use href="#i-sparkles"></use></svg> Начать</button>
     <button class="btn lnk" id="toLooks" type="button">У меня уже есть вещи</button>
   </div>
 </section>
 
 <section class="scr" id="s1" hidden>
-  <div class="row"><button class="btn sec" style="flex:none;min-height:40px" data-go="0" type="button">Назад</button><span class="mut" id="cnt" style="margin-left:auto" aria-live="polite"></span></div>
+  <div class="row"><button class="btn sec" style="flex:none;min-height:40px" data-go="0" type="button"><svg class="icon"><use href="#i-arrow-left"></use></svg> Назад</button><span class="mut" id="cnt" style="margin-left:auto" aria-live="polite"></span></div>
   <h1>Соберите гардероб</h1>
   <div class="tabs" id="cats" role="group" aria-label="Категория"></div>
   <div class="tabs" id="cols" role="group" aria-label="Цвет"></div>
-  <div class="row"><button class="btn" id="add" type="button">Добавить</button>
-    <label class="up">Загрузить фото<input type="file" accept="image/*" id="photo"></label></div>
+  <div class="row"><button class="btn" id="add" type="button"><svg class="icon"><use href="#i-plus"></use></svg> Добавить</button>
+    <label class="up"><svg class="icon"><use href="#i-upload"></use></svg> Загрузить фото<input type="file" accept="image/*" id="photo"></label></div>
   <div class="err" id="err1" role="alert"></div>
   <div id="list" aria-label="Ваши вещи"></div>
   <div class="card" id="limitBox" hidden><div>Бесплатный лимит исчерпан.</div><button class="btn" id="watch" type="button" style="margin-top:8px">Посмотреть рекламу, +5 слотов</button></div>
-  <div class="foot"><button class="btn" id="done" type="button">Собрать образы</button></div>
+  <div class="foot"><button class="btn" id="done" type="button"><svg class="icon"><use href="#i-sparkles"></use></svg> Собрать образы</button></div>
 </section>
 
 <section class="scr" id="s2" hidden>
   <div class="mut" id="date"></div>
   <h1>Образы на сегодня</h1>
-  <div class="wx"><div class="row" style="justify-content:space-between"><b id="wt"></b><span id="wc" style="font-size:13px"></span></div><div id="wd" style="font-size:13px;margin-top:4px"></div></div>
+  <div class="wx"><div class="row" style="justify-content:space-between"><b id="wt"></b><span id="wc" style="font-size:13px"></span><svg class="icon" aria-hidden="true"><use href="#i-cloud"></use></svg></div><div id="wd" style="font-size:13px;margin-top:4px"></div></div>
   <div id="parts" class="mut"></div>
-  <div id="looks" style="display:flex;flex-direction:column;gap:10px"></div>
+  <h2><svg class="icon"><use href="#i-sparkles"></use></svg> Подходящие комплекты</h2>
+  <div id="looks" class="look-grid"></div>
   <div class="err" id="miss"></div>
-  <div class="row"><button class="btn sec" data-go="3" type="button" style="font-size:13px">Погода и город</button><button class="btn sec" data-go="4" type="button" style="font-size:13px">По умолчанию</button></div>
-  <div class="row"><button class="btn sec" data-go="1" type="button" style="font-size:13px">Гардероб</button><button class="btn sec" data-go="5" type="button" style="font-size:13px">Отзыв</button><button class="btn sec" data-go="6" type="button" style="font-size:13px">Аналитика</button></div>
+  <div class="row"><button class="btn sec" data-go="3" type="button" style="font-size:13px"><svg class="icon"><use href="#i-map"></use></svg> Погода и город</button><button class="btn sec" data-go="4" type="button" style="font-size:13px"><svg class="icon"><use href="#i-settings"></use></svg> По умолчанию</button></div>
+  <div class="row"><button class="btn sec" data-go="1" type="button" style="font-size:13px"><svg class="icon"><use href="#i-shirt"></use></svg> Гардероб</button><button class="btn sec" data-go="7" type="button" style="font-size:13px"><svg class="icon"><use href="#i-bookmark"></use></svg> Избранное</button><button class="btn sec" data-go="5" type="button" style="font-size:13px"><svg class="icon"><use href="#i-message"></use></svg> Отзыв</button><button class="btn sec" data-go="6" type="button" style="font-size:13px"><svg class="icon"><use href="#i-chart"></use></svg> Аналитика</button></div>
 </section>
 
 <section class="scr" id="s3" hidden>
@@ -81,6 +108,15 @@
   <p class="mut">Воронка хранится в браузере. В продакшене её заменит Firebase или AppsFlyer.</p>
   <div id="funnel" style="display:flex;flex-direction:column;gap:8px"></div>
   <div class="card" id="ret"></div>
+</section>
+
+<section class="scr" id="s7" hidden>
+  <div class="row"><button class="btn sec" style="flex:none;min-height:40px" data-go="2" type="button"><svg class="icon"><use href="#i-arrow-left"></use></svg> К образам</button></div>
+  <h1><svg class="icon"><use href="#i-bookmark"></use></svg> Избранные образы</h1>
+  <p class="mut">Сохранённые комплекты останутся здесь, даже если вы измените гардероб.</p>
+  <div id="favoriteErr" class="err" role="alert"></div>
+  <div id="favorites" class="look-grid"></div>
+  <div id="emptyFavorites" class="card" hidden>Пока пусто. Сохраните понравившийся образ на странице прогноза.</div>
 </section>
 </main>
 
